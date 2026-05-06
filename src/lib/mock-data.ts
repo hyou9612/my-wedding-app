@@ -1,0 +1,133 @@
+import { ServiceCategory } from '@/types/database'
+
+export const CATEGORIES: { id: ServiceCategory; label: string; emoji: string; desc: string }[] = [
+  { id: 'hair_styling',      label: '헤어변형',              emoji: '✂️',  desc: '웨딩 헤어 스타일링' },
+  { id: 'mobile_hair_makeup',label: '혼주 출장 헤어메이크업', emoji: '💄',  desc: '혼주 출장 서비스' },
+  { id: 'bouquet',           label: '부케',                  emoji: '💐',  desc: '웨딩 부케 & 플라워' },
+  { id: 'iphone_snap',       label: '아이폰스냅',             emoji: '📱',  desc: '아이폰 스냅 촬영' },
+  { id: 'wedding_snap',      label: '본식스냅',               emoji: '📷',  desc: '본식 사진 촬영' },
+  { id: 'wedding_dvd',       label: '본식DVD',                emoji: '🎬',  desc: '본식 영상 촬영' },
+]
+
+export const MOCK_FREELANCERS = [
+  {
+    id: '1',
+    name: '김지현',
+    category: 'hair_styling' as ServiceCategory,
+    categories: ['hair_styling'] as ServiceCategory[],
+    location: '서울 강남',
+    rating: 4.9,
+    review_count: 128,
+    price_range_min: 150000,
+    price_range_max: 300000,
+    is_available: true,
+    avatar_url: 'https://api.dicebear.com/7.x/personas/svg?seed=jihyun',
+    portfolio_preview: [
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80',
+      'https://images.unsplash.com/photo-1560869713-7d0a29430803?w=400&q=80',
+      'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&q=80',
+    ],
+    bio: '10년 경력의 웨딩 헤어 전문가. 자연스럽고 우아한 스타일을 추구합니다.',
+  },
+  {
+    id: '2',
+    name: '박소연',
+    category: 'mobile_hair_makeup' as ServiceCategory,
+    categories: ['mobile_hair_makeup'] as ServiceCategory[],
+    location: '서울 마포',
+    rating: 4.8,
+    review_count: 94,
+    price_range_min: 200000,
+    price_range_max: 400000,
+    is_available: true,
+    avatar_url: 'https://api.dicebear.com/7.x/personas/svg?seed=soyeon',
+    portfolio_preview: [
+      'https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=400&q=80',
+      'https://images.unsplash.com/photo-1583241475880-083f84372725?w=400&q=80',
+      'https://images.unsplash.com/photo-1583241800698-e8ab01830a24?w=400&q=80',
+    ],
+    bio: '혼주님의 특별한 날을 더욱 빛나게. 출장 전문 헤어메이크업 아티스트.',
+  },
+  {
+    id: '3',
+    name: '이수민',
+    category: 'bouquet' as ServiceCategory,
+    categories: ['bouquet'] as ServiceCategory[],
+    location: '경기 성남',
+    rating: 5.0,
+    review_count: 67,
+    price_range_min: 80000,
+    price_range_max: 250000,
+    is_available: true,
+    avatar_url: 'https://api.dicebear.com/7.x/personas/svg?seed=sumin',
+    portfolio_preview: [
+      'https://images.unsplash.com/photo-1519225421980-7e6a0d9c4fdf?w=400&q=80',
+      'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=400&q=80',
+      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=400&q=80',
+    ],
+    bio: '감성적인 꽃으로 완성하는 아름다운 웨딩 부케. 계절 꽃으로 제작합니다.',
+  },
+  {
+    id: '4',
+    name: '최준혁',
+    category: 'iphone_snap' as ServiceCategory,
+    categories: ['iphone_snap'] as ServiceCategory[],
+    location: '서울 송파',
+    rating: 4.7,
+    review_count: 203,
+    price_range_min: 120000,
+    price_range_max: 200000,
+    is_available: false,
+    avatar_url: 'https://api.dicebear.com/7.x/personas/svg?seed=junhyuk',
+    portfolio_preview: [
+      'https://images.unsplash.com/photo-1606216794079-73b8dc35a4b7?w=400&q=80',
+      'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400&q=80',
+      'https://images.unsplash.com/photo-1529636798458-92182e662485?w=400&q=80',
+    ],
+    bio: '아이폰으로 담아내는 자연스러운 순간들. 필름감 넘치는 감성 스냅.',
+  },
+  {
+    id: '5',
+    name: '정다은',
+    category: 'wedding_snap' as ServiceCategory,
+    categories: ['wedding_snap'] as ServiceCategory[],
+    location: '서울 서초',
+    rating: 4.9,
+    review_count: 156,
+    price_range_min: 500000,
+    price_range_max: 1200000,
+    is_available: true,
+    avatar_url: 'https://api.dicebear.com/7.x/personas/svg?seed=daeun',
+    portfolio_preview: [
+      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&q=80',
+      'https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80',
+      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=400&q=80',
+    ],
+    bio: '결혼식의 모든 감동적인 순간을 섬세하게 담는 본식 스냅 작가.',
+  },
+  {
+    id: '6',
+    name: '한승우',
+    category: 'wedding_dvd' as ServiceCategory,
+    categories: ['wedding_dvd'] as ServiceCategory[],
+    location: '서울 강서',
+    rating: 4.8,
+    review_count: 89,
+    price_range_min: 600000,
+    price_range_max: 1500000,
+    is_available: true,
+    avatar_url: 'https://api.dicebear.com/7.x/personas/svg?seed=seungwoo',
+    portfolio_preview: [
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+      'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=400&q=80',
+      'https://images.unsplash.com/photo-1485178575877-1a13bf489dfe?w=400&q=80',
+    ],
+    bio: '시네마틱 감성의 웨딩 영상. 평생 간직할 아름다운 영화를 만들어드립니다.',
+  },
+]
+
+export type MockFreelancer = (typeof MOCK_FREELANCERS)[number] & {
+  productCategories?: ServiceCategory[]
+  allAvailableDates?: string[]
+  productLocations?: string[]
+}
