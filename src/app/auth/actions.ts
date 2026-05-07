@@ -17,7 +17,7 @@ export async function signUp(data: {
   email: string
   password: string
   name: string
-  role: UserRole
+  role?: UserRole
 }): Promise<{ error?: string; needsConfirmation?: boolean }> {
   const supabase = await createClient()
 
@@ -25,7 +25,7 @@ export async function signUp(data: {
     email: data.email,
     password: data.password,
     options: {
-      data: { name: data.name, role: data.role },
+      data: { name: data.name, role: data.role ?? 'couple' },
     },
   })
 

@@ -11,6 +11,7 @@ export type ServiceCategory =
 export type BookingStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed' | 'rejected'
 
 export type UserRole = 'couple' | 'freelancer'
+export type UserType = 'couple' | 'vendor'
 
 export interface Database {
   public: {
@@ -27,6 +28,7 @@ export interface Database {
           badge: string | null
           d_day: number | null
           bio: string | null
+          user_type: UserType | null
           created_at: string
           updated_at: string
         }
@@ -40,6 +42,7 @@ export interface Database {
           badge?: string | null
           d_day?: number | null
           bio?: string | null
+          user_type?: UserType | null
         }
         Update: {
           email?: string
@@ -50,6 +53,7 @@ export interface Database {
           badge?: string | null
           d_day?: number | null
           bio?: string | null
+          user_type?: UserType | null
         }
       }
       freelancers: {

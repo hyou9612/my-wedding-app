@@ -14,11 +14,12 @@ export async function GET(request: Request) {
       if (user) {
         const { data: profile } = await supabase
           .from('profiles')
-          .select('phone, badge')
+          .select('phone, badge, user_type')
           .eq('id', user.id)
           .maybeSingle()
 
-        if (!profile?.phone || !profile?.badge) {
+        const isOnboardingComplete = profile?.user_type || (profile?.phone && profile?.badge)
+        if (!isOnboardingComplete) {
           return NextResponse.redirect(`${origin}/onboarding`)
         }
       }

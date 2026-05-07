@@ -11,12 +11,14 @@ import { CATEGORY_LABEL, STATUS_META } from '@/lib/mypage-data'
 import { CATEGORIES } from '@/lib/mock-data'
 import BottomNav from '@/components/shared/BottomNav'
 import EditProfileSheet from './EditProfileSheet'
+import EditVendorProfileSheet from './EditVendorProfileSheet'
 import FreelancerRegisterFlow from './FreelancerRegisterFlow'
 import FreelancerEditSheet from './FreelancerEditSheet'
 
 export default function MyPageClient() {
   const { user, freelancerProfile, mounted, updateUser, saveFreelancerProfile, switchRole, isFreelancerRegistered, reloadProfile } = useUser()
   const [editOpen, setEditOpen] = useState(false)
+  const [editVendorOpen, setEditVendorOpen] = useState(false)
   const [registerOpen, setRegisterOpen] = useState(false)
   const [editFreelancerOpen, setEditFreelancerOpen] = useState(false)
   const [editingProductId, setEditingProductId] = useState<string | null>(null)
@@ -155,7 +157,7 @@ export default function MyPageClient() {
             )}
           </button>
           <button
-            onClick={() => setEditOpen(true)}
+            onClick={() => user.userType === 'vendor' ? setEditVendorOpen(true) : setEditOpen(true)}
             className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
           >
             <Settings className="w-5 h-5 text-gray-500" />
@@ -213,7 +215,7 @@ export default function MyPageClient() {
 
           {/* Edit profile button */}
           <button
-            onClick={() => setEditOpen(true)}
+            onClick={() => user.userType === 'vendor' ? setEditVendorOpen(true) : setEditOpen(true)}
             className="mt-3 px-4 py-1.5 rounded-full text-xs font-semibold bg-white/20 text-white border border-white/30 hover:bg-white/30 transition-colors"
           >
             프로필 수정
@@ -343,8 +345,8 @@ export default function MyPageClient() {
           </>
         )}
 
-        {/* ── Demo role switcher ───────────────────────────────── */}
-        <div className="mx-4 mt-4 mb-4">
+        {/* ── Demo role switcher (예비부부·레거시 유저만) ─────── */}
+        {user.userType !== 'vendor' && <div className="mx-4 mt-4 mb-4">
           <button
             onClick={() => setDemoMenuOpen(v => !v)}
             className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dashed border-gray-200 text-xs text-gray-400 hover:border-gray-300 transition-colors"
@@ -379,7 +381,7 @@ export default function MyPageClient() {
               </button>
             </div>
           )}
-        </div>
+        </div>}
       </div>
 
       <BottomNav />
@@ -441,6 +443,14 @@ export default function MyPageClient() {
         user={user}
         onSave={updateUser}
         onClose={() => setEditOpen(false)}
+      />
+
+      <EditVendorProfileSheet
+        open={editVendorOpen}
+        user={user}
+        freelancerProfile={freelancerProfile}
+        onClose={() => setEditVendorOpen(false)}
+        onSaved={reloadProfile}
       />
 
       {registerOpen && (

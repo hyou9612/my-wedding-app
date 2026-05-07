@@ -14,6 +14,7 @@ export interface UserProfile {
   badge: string
   dDay: number
   bio: string
+  userType: 'couple' | 'vendor' | null
 }
 
 export interface FreelancerProfile {
@@ -37,6 +38,7 @@ const DEFAULT_USER: UserProfile = {
   badge: '',
   dDay: 0,
   bio: '',
+  userType: null,
 }
 
 function dicebear(seed: string) {
@@ -106,6 +108,7 @@ export function useUser() {
         badge: '',
         dDay: 0,
         bio: '',
+        userType: null,
       })
       setMounted(true)
       return
@@ -123,6 +126,7 @@ export function useUser() {
         badge: p.badge as string ?? '',
         dDay: p.d_day as number ?? 0,
         bio: p.bio as string ?? '',
+        userType: (p.user_type as 'couple' | 'vendor') ?? null,
       }
       console.log('[useUser] loadProfile — setUser:', loaded)
       setUser(loaded)

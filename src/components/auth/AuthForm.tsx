@@ -4,21 +4,13 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Eye, EyeOff, ArrowLeft, Check } from 'lucide-react'
 import { signIn, signUp } from '@/app/auth/actions'
-import { UserRole } from '@/types/database'
 
-type Screen = 'login' | 'signup-role' | 'signup-form' | 'confirm-email'
-
-const ROLE_OPTIONS: { id: UserRole; emoji: string; title: string; desc: string }[] = [
-  { id: 'couple',     emoji: '💍', title: '예비부부',   desc: '웨딩 전문가를 찾고 있어요' },
-  { id: 'freelancer', emoji: '✂️', title: '프리랜서',   desc: '내 서비스를 제공하고 싶어요' },
-]
+type Screen = 'login' | 'signup' | 'confirm-email'
 
 export default function AuthForm() {
   const router = useRouter()
   const [screen, setScreen] = useState<Screen>('login')
-  const [role, setRole] = useState<UserRole | null>(null)
 
-  // 폼 필드
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -36,10 +28,7 @@ export default function AuthForm() {
     setLoading(true)
     const res = await signIn(email, password)
     setLoading(false)
-    if (res.error) {
-      setError(translateError(res.error))
-      return
-    }
+    if (res.error) { setError(translateError(res.error)); return }
     router.push('/onboarding')
     router.refresh()
   }
@@ -47,26 +36,13 @@ export default function AuthForm() {
   async function handleSignUp(e: React.FormEvent) {
     e.preventDefault()
     clearError()
-    if (password !== passwordConfirm) {
-      setError('비밀번호가 일치하지 않아요.')
-      return
-    }
-    if (password.length < 6) {
-      setError('비밀번호는 6자 이상이어야 해요.')
-      return
-    }
-    if (!role) return
+    if (password !== passwordConfirm) { setError('비밀번호가 일치하지 않아요.'); return }
+    if (password.length < 6) { setError('비밀번호는 6자 이상이어야 해요.'); return }
     setLoading(true)
-    const res = await signUp({ email, password, name, role })
+    const res = await signUp({ email, password, name })
     setLoading(false)
-    if (res.error) {
-      setError(translateError(res.error))
-      return
-    }
-    if (res.needsConfirmation) {
-      setScreen('confirm-email')
-      return
-    }
+    if (res.error) { setError(translateError(res.error)); return }
+    if (res.needsConfirmation) { setScreen('confirm-email'); return }
     router.push('/onboarding')
     router.refresh()
   }
@@ -97,84 +73,18 @@ export default function AuthForm() {
     )
   }
 
-  if (screen === 'signup-role') {
+  if (screen === 'signup') {
     return (
       <div className="min-h-screen bg-white px-5 pt-14 pb-10 max-w-lg mx-auto">
         <button
-          onClick={() => { setScreen('login'); setRole(null); clearError() }}
+          onClick={() => { setScreen('login'); clearError() }}
           className="flex items-center gap-1.5 text-sm text-gray-400 mb-10"
         >
           <ArrowLeft className="w-4 h-4" />
           돌아가기
         </button>
-        <p className="text-xs font-semibold tracking-widest uppercase text-gray-300 mb-2">Step 1 / 2</p>
-        <h2 className="text-xl font-bold text-gray-800 mb-1">어떤 분이신가요?</h2>
-        <p className="text-sm text-gray-400 mb-8">가입 유형을 선택해주세요</p>
-
-        <div className="flex flex-col gap-3 mb-10">
-          {ROLE_OPTIONS.map((opt) => (
-            <button
-              key={opt.id}
-              onClick={() => setRole(opt.id)}
-              className="flex items-center gap-4 p-4 rounded-2xl border-2 transition-all text-left"
-              style={
-                role === opt.id
-                  ? { borderColor: 'var(--tiffany)', background: 'var(--tiffany-light)' }
-                  : { borderColor: '#e5e7eb', background: 'white' }
-              }
-            >
-              <span className="text-3xl">{opt.emoji}</span>
-              <div className="flex-1">
-                <p className="font-semibold text-gray-800 text-sm">{opt.title}</p>
-                <p className="text-xs text-gray-400 mt-0.5">{opt.desc}</p>
-              </div>
-              <div
-                className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all"
-                style={
-                  role === opt.id
-                    ? { borderColor: 'var(--tiffany)', background: 'var(--tiffany)' }
-                    : { borderColor: '#d1d5db', background: 'white' }
-                }
-              >
-                {role === opt.id && <Check className="w-3 h-3 text-white" />}
-              </div>
-            </button>
-          ))}
-        </div>
-
-        <button
-          disabled={!role}
-          onClick={() => role && setScreen('signup-form')}
-          className="w-full py-3.5 rounded-xl text-sm font-semibold text-white transition-opacity disabled:opacity-40"
-          style={{ background: 'var(--tiffany)' }}
-        >
-          다음
-        </button>
-      </div>
-    )
-  }
-
-  if (screen === 'signup-form') {
-    return (
-      <div className="min-h-screen bg-white px-5 pt-14 pb-10 max-w-lg mx-auto">
-        <button
-          onClick={() => { setScreen('signup-role'); clearError() }}
-          className="flex items-center gap-1.5 text-sm text-gray-400 mb-10"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          돌아가기
-        </button>
-        <p className="text-xs font-semibold tracking-widest uppercase text-gray-300 mb-2">Step 2 / 2</p>
-        <h2 className="text-xl font-bold text-gray-800 mb-1">정보를 입력해주세요</h2>
-        <p className="text-sm text-gray-400 mb-8">
-          <span
-            className="font-medium px-2 py-0.5 rounded-full text-xs"
-            style={{ background: 'var(--tiffany-light)', color: 'var(--tiffany)' }}
-          >
-            {role === 'couple' ? '💍 예비부부' : '✂️ 프리랜서'}
-          </span>
-          로 가입해요
-        </p>
+        <h2 className="text-xl font-bold text-gray-800 mb-1">회원가입</h2>
+        <p className="text-sm text-gray-400 mb-8">가입 후 서비스 유형을 선택할 수 있어요</p>
 
         <form onSubmit={handleSignUp} className="flex flex-col gap-4">
           <div>
@@ -242,9 +152,7 @@ export default function AuthForm() {
             />
           </div>
 
-          {error && (
-            <p className="text-xs text-red-500 px-1">{error}</p>
-          )}
+          {error && <p className="text-xs text-red-500 px-1">{error}</p>}
 
           <button
             type="submit"
@@ -259,11 +167,9 @@ export default function AuthForm() {
     )
   }
 
-  // Login screen (default)
   return (
     <div className="min-h-screen bg-white flex flex-col justify-between px-5 pt-16 pb-10 max-w-lg mx-auto">
       <div>
-        {/* 로고 */}
         <div className="mb-10">
           <h1 className="text-2xl font-bold tracking-tight mb-1" style={{ color: 'var(--tiffany)' }}>
             웨딩메이트
@@ -309,9 +215,7 @@ export default function AuthForm() {
             </div>
           </div>
 
-          {error && (
-            <p className="text-xs text-red-500 px-1">{error}</p>
-          )}
+          {error && <p className="text-xs text-red-500 px-1">{error}</p>}
 
           <button
             type="submit"
@@ -323,14 +227,12 @@ export default function AuthForm() {
           </button>
         </form>
 
-        {/* 구분선 */}
         <div className="flex items-center gap-3 my-6">
           <div className="flex-1 h-px bg-gray-100" />
           <span className="text-xs text-gray-300">또는</span>
           <div className="flex-1 h-px bg-gray-100" />
         </div>
 
-        {/* 카카오 로그인 (비활성, 추후 추가) */}
         <button
           disabled
           className="w-full py-3.5 rounded-xl text-sm font-medium text-gray-400 border border-gray-100 bg-gray-50 flex items-center justify-center gap-2 cursor-not-allowed"
@@ -340,11 +242,10 @@ export default function AuthForm() {
         </button>
       </div>
 
-      {/* 회원가입 링크 */}
       <div className="flex items-center justify-center gap-1.5 pt-8">
         <span className="text-sm text-gray-400">처음이신가요?</span>
         <button
-          onClick={() => { setScreen('signup-role'); clearError() }}
+          onClick={() => { setScreen('signup'); clearError() }}
           className="text-sm font-semibold"
           style={{ color: 'var(--tiffany)' }}
         >

@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import OnboardingClient from './OnboardingClient'
+import OnboardingTypeSelect from './OnboardingTypeSelect'
 
 export default async function OnboardingPage() {
   const supabase = await createClient()
@@ -10,17 +10,12 @@ export default async function OnboardingPage() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('name, phone, badge, avatar_url')
+    .select('user_type, phone, badge')
     .eq('id', user.id)
     .maybeSingle()
 
-  // 이미 온보딩 완료한 유저
-  if (profile?.phone && profile?.badge) redirect('/')
+  const isOnboardingComplete = profile?.user_type || (profile?.phone && profile?.badge)
+  if (isOnboardingComplete) redirect('/')
 
-  return (
-    <OnboardingClient
-      initialName={profile?.name ?? ''}
-      initialAvatar={profile?.avatar_url ?? ''}
-    />
-  )
+  return <OnboardingTypeSelect />
 }
