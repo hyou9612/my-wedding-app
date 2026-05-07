@@ -7,6 +7,8 @@ export const CATEGORIES: { id: ServiceCategory; label: string; emoji: string; de
   { id: 'iphone_snap',       label: '아이폰스냅',             emoji: '📱',  desc: '아이폰 스냅 촬영' },
   { id: 'wedding_snap',      label: '본식스냅',               emoji: '📷',  desc: '본식 사진 촬영' },
   { id: 'wedding_dvd',       label: '본식DVD',                emoji: '🎬',  desc: '본식 영상 촬영' },
+  { id: 'video_production',  label: '영상제작',               emoji: '🎥',  desc: '웨딩 영상 촬영/편집' },
+  { id: 'propose',           label: '프로포즈',               emoji: '💍',  desc: '프로포즈 이벤트 기획' },
 ]
 
 export const MOCK_FREELANCERS = [

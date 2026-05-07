@@ -5,6 +5,8 @@ export type ServiceCategory =
   | 'iphone_snap'
   | 'wedding_snap'
   | 'wedding_dvd'
+  | 'video_production'
+  | 'propose'
 
 export type BookingStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed' | 'rejected'
 

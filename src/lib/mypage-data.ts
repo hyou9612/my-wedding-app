@@ -204,6 +204,8 @@ export const CATEGORY_LABEL: Record<ServiceCategory, { label: string; emoji: str
   iphone_snap:        { label: '아이폰스냅',              emoji: '📱' },
   wedding_snap:       { label: '본식스냅',                emoji: '📷' },
   wedding_dvd:        { label: '본식DVD',                 emoji: '🎬' },
+  video_production:   { label: '영상제작',                emoji: '🎥' },
+  propose:            { label: '프로포즈',                emoji: '💍' },
 }
 
 export const STATUS_META: Record<BookingStatus, { label: string; bg: string; color: string }> = {

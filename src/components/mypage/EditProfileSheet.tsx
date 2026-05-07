@@ -12,14 +12,32 @@ interface Props {
   onClose: () => void
 }
 
-const BADGES = ['새신부', '새신랑', '예비신부', '예비신랑', '허니문 중']
+const BADGES = ['예비신부', '예비신랑', '기혼', '구경중']
+
+function dDayToDate(dDay: number): string {
+  if (!dDay) return ''
+  const d = new Date()
+  d.setHours(0, 0, 0, 0)
+  d.setDate(d.getDate() + dDay)
+  return d.toISOString().split('T')[0]
+}
+
+function dateToDDay(dateStr: string): number {
+  if (!dateStr) return 0
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const target = new Date(dateStr)
+  target.setHours(0, 0, 0, 0)
+  return Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
+}
 
 export default function EditProfileSheet({ open, user, onSave, onClose }: Props) {
   const [mounted, setMounted] = useState(false)
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [badge, setBadge] = useState('')
-  const [dDay, setDDay] = useState('')
+  const [weddingDate, setWeddingDate] = useState('')
+  const [dateUndecided, setDateUndecided] = useState(false)
   const [bio, setBio] = useState('')
   const [avatar, setAvatar] = useState('')
   const [avatarPreview, setAvatarPreview] = useState('')
@@ -31,7 +49,9 @@ export default function EditProfileSheet({ open, user, onSave, onClose }: Props)
       setName(user.name)
       setPhone(user.phone)
       setBadge(user.badge)
-      setDDay(user.dDay ? String(user.dDay) : '')
+      const dateStr = user.dDay ? dDayToDate(user.dDay) : ''
+      setWeddingDate(dateStr)
+      setDateUndecided(!dateStr)
       setBio(user.bio)
       setAvatar(user.avatar)
       setAvatarPreview(user.avatar)
@@ -78,7 +98,7 @@ export default function EditProfileSheet({ open, user, onSave, onClose }: Props)
       name: name.trim() || user.name,
       phone: phone.trim() || user.phone,
       badge,
-      dDay: Number(dDay) || 0,
+      dDay: dateUndecided ? 0 : dateToDDay(weddingDate),
       avatar,
       bio,
     })
@@ -186,22 +206,32 @@ export default function EditProfileSheet({ open, user, onSave, onClose }: Props)
             </div>
           </div>
 
-          {/* D-Day */}
+          {/* 예식일 */}
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1.5">D-Day (예식까지 남은 일수)</label>
-            <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-gray-400">D-</span>
+            <label className="block text-xs font-semibold text-gray-700 mb-1.5">예식일</label>
+            <input
+              type="date"
+              value={weddingDate}
+              onChange={e => setWeddingDate(e.target.value)}
+              disabled={dateUndecided}
+              style={{ colorScheme: 'light' }}
+              className="w-full px-4 py-3 rounded-xl border border-gray-100 bg-gray-50 text-sm text-gray-800 outline-none disabled:opacity-40"
+              onFocus={e => { e.currentTarget.style.borderColor = 'var(--tiffany)'; e.currentTarget.style.background = 'white' }}
+              onBlur={e => { e.currentTarget.style.borderColor = '#f3f4f6'; e.currentTarget.style.background = '#f9fafb' }}
+            />
+            <label className="flex items-center gap-2 mt-2 cursor-pointer">
               <input
-                type="number"
-                value={dDay}
-                onChange={e => setDDay(e.target.value)}
-                placeholder="89"
-                min={0}
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-100 bg-gray-50 text-sm text-gray-800 placeholder-gray-400 outline-none"
-                onFocus={e => { e.currentTarget.style.borderColor = 'var(--tiffany)'; e.currentTarget.style.background = 'white' }}
-                onBlur={e => { e.currentTarget.style.borderColor = '#f3f4f6'; e.currentTarget.style.background = '#f9fafb' }}
+                type="checkbox"
+                checked={dateUndecided}
+                onChange={e => {
+                  setDateUndecided(e.target.checked)
+                  if (e.target.checked) setWeddingDate('')
+                }}
+                className="w-4 h-4 rounded"
+                style={{ accentColor: 'var(--tiffany)' }}
               />
-            </div>
+              <span className="text-xs text-gray-500">아직 예식일 미정</span>
+            </label>
           </div>
 
           {/* Bio — 모든 유저 */}

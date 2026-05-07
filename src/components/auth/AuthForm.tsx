@@ -40,7 +40,7 @@ export default function AuthForm() {
       setError(translateError(res.error))
       return
     }
-    router.push('/')
+    router.push('/onboarding')
     router.refresh()
   }
 
@@ -67,7 +67,7 @@ export default function AuthForm() {
       setScreen('confirm-email')
       return
     }
-    router.push('/')
+    router.push('/onboarding')
     router.refresh()
   }
 
